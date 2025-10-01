@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Range Slider</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 300px;
+            text-align: center;
+        }
+
+        /* Range Track Background */
+        .track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 5px;
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        /* Filler for the track */
+        .fill {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 8px;
+            background: #364886;
+            border-radius: 5px;
+            transform: translateY(-50%);
+            width: 50%;
+        }
+
+        /* Style the range input */
+        input[type="range"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Webkit Browsers (Chrome, Safari) */
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            background: transparent;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #364886;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+            margin-top: -8px;
+            cursor: pointer;
+            transition: transform 0.1s linear;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #2c3b70;
+            transform: scale(1.2);
+        }
+
+        /* Firefox */
+        input[type="range"]::-moz-range-track {
+            height: 8px;
+            background: transparent;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #364886;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Tooltip Styling */
+        .tooltip {
+            position: absolute;
+            top: -35px;
+            background: #364886;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: opacity 0.2s ease-in-out, left 0.1s linear;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <div class="track"></div>
+        <div class="fill" id="fill"></div>
+        <span class="tooltip" id="tooltip">50</span>
+        <input type="range" min="0" max="100" value="50" id="rangeSlider">
+    </div>
+
+    <script>
+        const range = document.getElementById("rangeSlider");
+        const fill = document.getElementById("fill");
+        const tooltip = document.getElementById("tooltip");
+        let timeout;
+
+        function updateSlider() {
+            const percent = (range.value - range.min) / (range.max - range.min) * 100;
+            fill.style.width = percent + "%";
+            tooltip.innerText = range.value;
+            tooltip.style.left = `calc(${percent}% - 12px)`;
+
+            // Show tooltip while moving
+            tooltip.style.opacity = "1";
+            tooltip.style.visibility = "visible";
+
+            // Clear previous timeout and set new one
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                tooltip.style.opacity = "0";
+                tooltip.style.visibility = "hidden";
+            }, 1000); // Hides after 1s of inactivity
+        }
+
+        range.addEventListener("input", updateSlider);
+        updateSlider();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+    <!-- Larger Green Circle -->
+    <circle cx="16" cy="16" r="14" fill="green" stroke="green" stroke-width="1.5"/>
+
+    <!-- White Play Triangle with Extra Left Padding -->
+    <path d="M13 10L21 16L13 22V10Z" 
+          stroke="white" stroke-width="1.5" stroke-linejoin="round" fill="white"/>
+</svg>

@@ -1,0 +1,121 @@
+.flex{
+    display:flex;
+}
+.justify_center{
+    justify-content: center;
+}
+.align_center{
+    align-items: center;
+}
+.border{
+    border: 2px solid red;/*temporary utility class for area checking*/
+    margin: 3px;
+    
+}
+.rounded{
+    border-radius: 7px;
+}
+.m1{
+    margin: 15px;
+}
+.card_container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.card_container::-webkit-scrollbar-track {
+    background: #0d1a0d; /* Dark green track */
+    border-radius: 10px;
+}
+
+.card_container::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00ff7f, #007a33); /* Neon green gradient */
+    border-radius: 10px;
+    transition: background 0.3s ease-in-out;
+}
+
+.card_container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #00ffb3, #005a23); /* Brighter neon green on hover */
+}
+
+/* Firefox Scrollbar */
+.card_container {
+    scrollbar-width: thin;
+    scrollbar-color: #00ff7f #0d1a0d;
+}
+
+body {
+    background-color: #121212; /* Dark background */
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+/* 1. Global Webkit Scrollbar Styling (For Body - Metal Grey) */
+body::-webkit-scrollbar {
+    width: 8px;  /* Vertical scrollbar */
+    height: 8px; /* Horizontal scrollbar */
+}
+
+body::-webkit-scrollbar-track {
+    background: #3a3a3a; /* Metal grey track */
+    border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #a0a0a0, #6a6a6a); /* Metal grey gradient */
+    border-radius: 10px;
+    transition: background 0.3s ease-in-out;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #c0c0c0, #8a8a8a); /* Lighter metal grey on hover */
+}
+
+/* Firefox Scrollbar Styling for Body */
+body {
+    scrollbar-width: thin;
+    scrollbar-color: #a0a0a0 #3a3a3a;
+}
+
+/* 2. Inside Content Scrollbars (Neon Green for Songlist & Main Content) */
+.songlist::-webkit-scrollbar,
+.main_content::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.songlist::-webkit-scrollbar-track,
+.main_content::-webkit-scrollbar-track {
+    background: #0d1a0d; /* Dark green track */
+    border-radius: 10px;
+}
+
+.songlist::-webkit-scrollbar-thumb,
+.main_content::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00ff7f, #007a33); /* Neon green gradient */
+    border-radius: 10px;
+    transition: background 0.3s ease-in-out;
+}
+
+.songlist::-webkit-scrollbar-thumb:hover,
+.main_content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #00ffb3, #005a23); /* Brighter neon green on hover */
+}
+
+/* Firefox Scrollbar for Inside Content */
+.songlist,
+.main_content {
+    scrollbar-width: thin;
+    scrollbar-color: #00ff7f #0d1a0d;
+}
+.inver{
+        filter: invert(1) ;height: 35px;
+        width: 35px;
+        cursor: pointer;
+}
+#play{
+    
+}
